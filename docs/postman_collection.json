@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Collaborative Task Manager API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection covering Auth, MVP Task CRUD, Activity Logs, Projects/Requirements, Sprints, QA Test Cases & Runs, Bugs, QA Sign-Off, and Dashboard Analytics."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"manager@demo.local\",\n  \"password\": \"DemoPass123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"newuser@demo.local\",\n  \"password\": \"Password123!\",\n  \"role\": \"User\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Tasks - List (Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/tasks?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Tasks - Create (Manager)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"MVP Demo Task\",\n  \"description\": \"Created by Manager\",\n  \"status\": \"Pending\",\n  \"priority\": \"High\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Tasks - Update Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/tasks/:id/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard - Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard/summary"
+      }
+    },
+    {
+      "name": "QA - Execute Test Run",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/qa/test-runs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testCase\": \"<testCaseId>\",\n  \"task\": \"<taskId>\",\n  \"status\": \"Pass\",\n  \"buildVersion\": \"v1.0.0\",\n  \"environment\": \"QA\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Bugs - Report Bug",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/bugs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Validation issue on login\",\n  \"reproductionSteps\": \"Submit wrong password\",\n  \"expectedResult\": \"401 message\",\n  \"actualResult\": \"500 error\"\n}"
+        }
+      }
+    }
+  ]
+}
